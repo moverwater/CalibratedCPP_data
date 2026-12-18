@@ -8,7 +8,7 @@ version; this file and the READMEs in the folders below describe the individual 
 The model code is CalibratedCPP; the commit used is recorded next to the scripts that need it:
 
 - `validation/CALIBRATEDCPP_COMMIT`: the commit the validation scripts and inputs were copied
-  from (5267d46), which is also the commit the container is built from;
+  from (5267d46); the container is built from release v0.0.1 (93ca540), which has the same code;
 - `cats/felid_seeds.tsv`: for each felid chain, the seed and the commit of the CalibratedCPP jars
   it ran with (ecfa68b for the calibrated tree prior, 5267d46 for the regular one, which added
   `conditionOnLeafCount`; the calibrated likelihood is the same in both). `../outputs/felids/reruns/moddir.sha256` lists every jar of
@@ -79,8 +79,5 @@ Each `validation/` folder has a README with the commands that produce its data.
 
 ## Not yet reproducible from this repository
 
-- **The BEAST chains of the well-calibrated study (Fig. S7)** have not been run yet. Its models, XMLs and
-  simulated trees are here; `../reproduce.sh well-calibrated` runs the chains and draws the figure (on a
-  cluster, `validation/ade_gamma_well_calibrated_study/run_euler.sbatch`).
 - **Seeds**: of the archived chains only the felids' recorded theirs, so the others reproduce statistically
   (same model, new seed), not sample for sample. The well-calibrated study's seeds are fixed by its scripts.

@@ -7,8 +7,9 @@ image definition that pins every tool to the version used.
 
 The method itself, the Calibrated Coalescent Point Process (CalibratedCPP), is a BEAST 2.8
 package with LPhy and LPhyBEAST extensions: <https://github.com/BEAST2-Dev/CalibratedCPP>,
-archived on Zenodo (DOI: *to be added at release*). The container builds it from source at commit
-`5267d462ce63a3b5c0c6aa1083a5a7259c848bf3`, the commit the results here were produced with.
+archived on Zenodo (<https://doi.org/10.5281/zenodo.25385347>). The container builds release v0.0.1
+from source (commit `93ca540ad875d778d6e20b495957fcc8b3ead116`). Its code is the same as that of commit
+`5267d462ce63a3b5c0c6aa1083a5a7259c848bf3`, which the scripts and the seed table refer to.
 
 ## Contents
 
@@ -27,7 +28,8 @@ felids) and Vanderpool et al. (2020, primates).
 ## MCMC outputs: the release's .zip files
 
 The `.log` and `.trees` files (1.1 GB) are not in git. They are attached to the release of this
-repository as `.zip` files, each unpacking into `outputs/`:
+repository as `.zip` files, and archived with it on Zenodo
+(<https://doi.org/10.5281/zenodo.25383448>). Each unpacks into `outputs/`:
 
 | File | Size | Contents |
 |---|---|---|
@@ -36,7 +38,7 @@ repository as `.zip` files, each unpacking into `outputs/`:
 | `primates_combined.zip` | 30 MB | combined primate traces and trees (the summary trees, `.tree`, are in git) |
 | `validation_lphy_vs_mcmc.zip` | 123 MB | LPhy draws and BEAST chains (Fig. S4, S5) |
 | `validation_calibration_prior.zip` | 1.5 MB | calibration-prior chain and draws (Fig. S6b) |
-| `ade_gamma_well_calibrated.zip` | 1 MB | simulated trees of the well-calibrated study (Fig. S7) |
+| `ade_gamma_well_calibrated.zip` | 24 MB | well-calibrated study: simulated trees, true values and 400 chains (Fig. S7) |
 
 Download them into `release-assets/` and run
 
@@ -60,7 +62,7 @@ Build it (10–20 minutes the first time; the image is 2.7 GB):
 
     docker build -t calibratedcpp-repro .
 
-This fetches CalibratedCPP from GitHub at the pinned commit (`CALIBRATEDCPP_REF` in the
+This fetches CalibratedCPP v0.0.1 from GitHub at its commit (`CALIBRATEDCPP_REF` in the
 Dockerfile). To build from a local copy instead, such as the CalibratedCPP source archive from
 Zenodo, unpacked:
 
@@ -108,7 +110,7 @@ a separate clone and compare (`git status`, `git diff`).
 |---|---|---|
 | `unpack` | the archived MCMC outputs, checksummed | 1 min |
 | `calibrations` | `calibrations/*.newick`, checked with CalibrationForestParser | 1 min |
-| `figures` | Fig. 2, 3, 4, S3, S4, S5, S6b, S8, S9, S10 from the archived data, into `figures/` (and S7 when the well-calibrated chains exist) | 1 min |
+| `figures` | Fig. 2, 3, 4, S3, S4, S5, S6b, S7, S8, S9, S10 from the archived data, into `figures/` | 1 min |
 | `numbers` | every number quoted in the text, compared with the text | 1 min |
 | `treestats` | the tree statistics behind Fig. S4, S5 (TreeStat2) | 10 min |
 | `summaries` | combined traces and summary trees of the felid and primate chains | 1 h, 8 GB |
@@ -116,7 +118,7 @@ a separate clone and compare (`git status`, `git diff`).
 | `calibration-prior` | Fig. S6b data | 1 h |
 | `lphy-vs-mcmc` | Fig. S4, S5 data | a few hours |
 | `felids` | the 30 felid chains (Fig. 3, S8), each with its recorded seed | 2–10 h per chain |
-| `well-calibrated` | Fig. S7: 2 × 200 chains on the archived simulated trees | about 35 min per chain |
+| `well-calibrated` | Fig. S7: 2 × 200 chains on the archived simulated trees; chains that are already there are kept, so delete the `logs/` folders first to rerun them | 35–110 min per chain |
 | `well-calibrated-simulate` | new simulated trees for Fig. S7, replacing the archived ones | minutes |
 | `primates` | the primate chains (Fig. 4, S9, S10) | weeks of CPU; prints the commands |
 
@@ -124,5 +126,14 @@ Figures 1, S1, S2 and S6a are illustrations (TikZ), not generated from data.
 
 ## Citation
 
-If you use these data or scripts, please cite the paper and the Zenodo record of this repository
-(see `CITATION.cff`).
+If you use these data or scripts, please cite the paper and the Zenodo record of this repository,
+<https://doi.org/10.5281/zenodo.25383448> (see `CITATION.cff`).
+
+## Licence
+
+The data and scripts are released under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, see `LICENSE`). Some inputs come from earlier studies, so please credit those too if you
+reuse them: the sequence alignments in the BEAST XMLs (Barnett et al. 2020; Vanderpool et al. 2020)
+and the published calibrations in `scripts/validation/phylodata_calibration_forests/`, taken from
+the PhyloData collection. CalibratedCPP itself is a separate work under the GNU General Public
+License, version 3 or later.

@@ -21,7 +21,8 @@
 #   docker buildx build --platform linux/amd64 -t calibratedcpp-repro:amd64 --load .
 
 ARG CALIBRATEDCPP_REPO=https://github.com/BEAST2-Dev/CalibratedCPP.git
-ARG CALIBRATEDCPP_REF=5267d462ce63a3b5c0c6aa1083a5a7259c848bf3
+# release v0.0.1, https://doi.org/10.5281/zenodo.25385347
+ARG CALIBRATEDCPP_REF=93ca540ad875d778d6e20b495957fcc8b3ead116
 
 # ---------------------------------------------------------------- CalibratedCPP source
 FROM scratch AS calibratedcpp

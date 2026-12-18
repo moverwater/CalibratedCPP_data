@@ -113,7 +113,6 @@ lifetime shape, so the *k* and θ posteriors stay wide and their medians correla
 the mean lifetime is well identified. Well-calibration does not need the parameters to be identifiable, only the
 posterior to be correct.
 
-A pilot on the first 100 replicates of each scenario with 10⁵-step chains (sampled every 200 steps, median ESS
-about 450) gave 95% coverage between 0.92 and 0.95 for every parameter in both scenarios, and every rank ECDF
-inside its band. The correlation of posterior median and truth was 0.91–0.93 for the mean lifetime, 0.5–0.6 for
-*R*₀ and 0.4–0.7 for *k* and θ.
+In the 400 archived chains (10⁶ steps, ESS above 400 for every parameter) the 95% intervals held the truth in
+93–97% of the replicates, and every coverage curve and rank ECDF stayed inside its band. The correlation of
+posterior median and truth was 0.95–0.96 for λ, 0.92–0.94 for the mean lifetime and 0.52–0.73 for *k* and θ.

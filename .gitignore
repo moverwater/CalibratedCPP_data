@@ -14,6 +14,9 @@ release-assets/
 *.run.txt
 slurm-*.out
 
+# Per-replicate summaries written by the well-calibrated study's 3-plot.py
+outputs/validation/ade_gamma_well_calibrated_study/*/*_summary.csv
+
 # Copies of files kept elsewhere: each felid chain's XML (scripts/cats/xmls/), the LPhy models SLPhy
 # saves with its simulations (lphyScripts/ of the study), and the felid figures (./reproduce.sh figures)
 outputs/felids/reruns/*.xml

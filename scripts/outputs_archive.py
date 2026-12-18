@@ -33,7 +33,7 @@ ASSET_SUMS = REPO / "outputs" / "ASSETS.sha256"
 
 # Where the release's zips can be downloaded: the GitHub release of this repository's version.
 # Set when the release is made; DATA_RELEASE_URL overrides it.
-RELEASE_URL = "https://github.com/BEAST2-Dev/CalibratedCPP-data/releases/download/v1.0.0"
+RELEASE_URL = "https://github.com/moverwater/CalibratedCPP_data/releases/download/v1.0.0"
 
 # zip name -> folders whose .log and .trees files it holds (relative to the repository)
 SUFFIXES = (".log", ".trees")
