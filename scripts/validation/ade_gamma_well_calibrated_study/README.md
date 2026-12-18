@@ -32,7 +32,8 @@ Every extant species is sampled (ρ = 1) and every tree has *n* = 100 tips.
 | scale θ | LogNormal(−1.0, 0.5)  (median 0.37) |
 | ρ | 1 (fixed) |
 
-The mean lifetime *k*θ (median about 0.6) is also reported, as a derived parameter.
+The chains sample *R*₀, *k* and θ. The results are reported for *k*, θ and two derived parameters: the mean
+lifetime *k*θ (median about 0.6) and, in place of *R*₀, the speciation rate λ = *R*₀/(*k*θ).
 
 ## Scenarios
 
@@ -98,7 +99,7 @@ python3 3-plot.py             # summaries and figures
    median, the central 95% interval and the ESS, writes `<scenario>_summary.csv` into the scenario's output folder,
    prints the 50% and 95% coverage and the smallest ESS, and draws `<scenario>_well_calibrated.pdf` here:
    coverage against credibility level, the rank ECDF with its 95% simultaneous band, and median against truth, for
-   *R*₀, *k*, θ and the mean lifetime. They are SI Fig. S7; `../../../reproduce.sh figures`
+   λ, *k*, θ and the mean lifetime. They are SI Fig. S7; `../../../reproduce.sh figures`
    copies them to `figures/` under that number. Then repack the release zips with
    `python3 ../../outputs_archive.py pack`, so that they include the chains.
 

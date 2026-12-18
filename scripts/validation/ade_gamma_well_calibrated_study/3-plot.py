@@ -2,14 +2,16 @@
 """Summarise and plot the age-dependent-extinction (Gamma lifetime) well-calibrated study.
 
 For every scenario in the output folder it reads the true values (sim/<scenario>.log) and the BEAST logs
-(logs/<scenario>-<i>.log), discards the burn-in, and for R0, the Gamma shape and scale, and the derived mean
-lifetime (shape x scale) computes, per replicate, the posterior rank of the true value, the posterior median,
+(logs/<scenario>-<i>.log), discards the burn-in, and for the speciation rate, the Gamma shape and scale, and the
+mean lifetime computes, per replicate, the posterior rank of the true value, the posterior median,
 the central 95% interval and the effective sample size. It writes
 
     <out>/<scenario>/<scenario>_summary.csv            one row per replicate and parameter
     <scenario>_well_calibrated.pdf (this folder)       coverage, rank ECDF and median-vs-truth per parameter
 
-and prints, per parameter, the coverage of the 50% and 95% intervals and the smallest ESS.
+The chains sample R0, shape and scale; the mean lifetime is shape x scale and the speciation rate R0 / mean
+lifetime, as in CalibratedAgeDependentExtinctionModel. The script also prints, per parameter, the coverage of the
+50% and 95% intervals and the smallest ESS.
 
     python3 3-plot.py
     python3 3-plot.py --burnin 0.1 --min-ess 200
@@ -32,7 +34,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 plt.style.use(next(p / "paper.mplstyle" for p in HERE.parents if (p / "paper.mplstyle").exists()))
 DEFAULT_OUT = HERE / ".." / ".." / ".." / "outputs" / "validation" / "ade_gamma_well_calibrated_study"
 
-PARAMS = [("R0", r"$R_0$"), ("shape", r"shape $k$"), ("scale", r"scale $\theta$"),
+PARAMS = [("speciationRate", r"speciation rate $\lambda$"), ("shape", r"shape $k$"), ("scale", r"scale $\theta$"),
           ("meanLifetime", r"mean lifetime $k\theta$")]
 ALPHAS = np.linspace(0, 1, 21)
 
@@ -84,17 +86,22 @@ def summarise(samples, truth):
     return dict(rank=np.mean(samples <= truth), median=q[1], q025=q[0], q975=q[2], ess=ess(samples), cover=cover)
 
 
+def add_derived(d):
+    d["meanLifetime"] = d["shape"] * d["scale"]
+    d["speciationRate"] = d["R0"] / d["meanLifetime"]
+
+
 def load_scenario(sdir, S, burnin):
     truth = pd.read_csv(sdir / "sim" / f"{S}.log", sep="\t")
-    truth["meanLifetime"] = truth["shape"] * truth["scale"]
+    add_derived(truth)
     rows, covers = [], {p: [] for p, _ in PARAMS}
     for path in sorted(glob.glob(str(sdir / "logs" / f"{S}-*.log")), key=lambda p: int(re.search(r"-(\d+)\.log$", p).group(1))):
         i = int(re.search(r"-(\d+)\.log$", path).group(1))
         log = pd.read_csv(path, sep="\t", comment="#")
         if len(log) < 10:
             continue
-        log = log.iloc[int(np.floor(burnin * len(log))):]
-        log["meanLifetime"] = log["shape"] * log["scale"]
+        log = log.iloc[int(np.floor(burnin * len(log))):].copy()
+        add_derived(log)
         t = truth.loc[truth["Sample"] == i].iloc[0]
         for p, _ in PARAMS:
             s = summarise(log[p].to_numpy(), float(t[p]))
@@ -137,14 +144,12 @@ def plot(df, covers, title, out_pdf):
                         fmt="o", color="k", ecolor=col, elinewidth=1.2, ms=2.5, alpha=0.9)
         lo_, hi_ = min(d["true"].min(), d["q025"].min()), max(d["true"].max(), d["q975"].max())
         ax.plot([lo_, hi_], [lo_, hi_], "r-")
-        if p != "R0":
-            ax.set_xscale("log"); ax.set_yscale("log")
-            for axis in (ax.xaxis, ax.yaxis):   # plain major labels, no crowded minor labels
-                axis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
-                axis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xscale("log"); ax.set_yscale("log")
+        for axis in (ax.xaxis, ax.yaxis):   # plain major labels, no crowded minor labels
+            axis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+            axis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         rv = pearsonr(d["true"], d["median"])[0]
-        ax.text(0.04, 0.92, f"r = {rv:.2f}", transform=ax.transAxes)
-        ax.text(0.04, 0.84, f"95% coverage = {100 * inside.mean():.0f}%", transform=ax.transAxes)
+        ax.set_title(f"r = {rv:.2f}, 95% coverage = {100 * inside.mean():.1f}%", fontsize="medium")
         ax.set_xlabel(f"True {label}")
         if j == 0:
             ax.set_ylabel("Posterior median (95% interval)")
@@ -176,7 +181,7 @@ def main():
             c50 = covers[p][:, np.argmin(abs(ALPHAS - 0.5))].mean()
             c95 = covers[p][:, np.argmin(abs(ALPHAS - 0.95))].mean()
             lo95, hi95 = binom.ppf([0.025, 0.975], n, 0.95) / n
-            print(f"  {p:13s} coverage 50% {c50:.2f}  95% {c95:.2f} (expected 0.95, 95% range {lo95:.2f}-{hi95:.2f})"
+            print(f"  {p:14s} coverage 50% {c50:.2f}  95% {c95:.3f} (expected 0.95, 95% range {lo95:.2f}-{hi95:.2f})"
                   f"  min ESS {d['ess'].min():.0f}")
         low = df[df["ess"] < a.min_ess]
         if len(low):
