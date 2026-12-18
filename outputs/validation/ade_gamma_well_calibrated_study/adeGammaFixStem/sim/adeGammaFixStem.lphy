@@ -1,0 +1,25 @@
+// Well-calibrated study, age-dependent extinction with Gamma lifetimes: STEM-conditioned scenario.
+// n = 100 extant tips (rho = 1), origin fixed at 3.2, three fixed clade calibrations (clade 1 nested in clade 2).
+// Inference fixes the simulated tree and estimates R0, shape and scale (2-makeXMLs.py).
+data {
+    clade1 = ["leaf_45", "leaf_46", "leaf_47", "leaf_48", "leaf_49", "leaf_50"];
+    clade2 = ["leaf_45", "leaf_46", "leaf_47", "leaf_48", "leaf_49", "leaf_50", "leaf_51", "leaf_52", "leaf_53", "leaf_54", "leaf_55"];
+    clade3 = ["leaf_87", "leaf_88", "leaf_89", "leaf_90"];
+}
+model {
+    // reproductive number R0 = lambda * mean lifetime, kept supercritical
+    add ~ LogNormal(meanlog=-0.5, sdlog=0.5);
+    R0 = 1.0 + add;
+    // Gamma lifetimes: mean = shape * scale; shape < 1 decreasing, shape > 1 increasing extinction hazard
+    shape ~ LogNormal(meanlog=0.5, sdlog=0.5);
+    scale ~ LogNormal(meanlog=-1.0, sdlog=0.5);
+    lifetimeModel = gammaLifetime(shape=shape, scale=scale);
+    rho = 1.0;
+
+    c1 = calibration(taxa=clade1, upper=0.34, lower=0.32);
+    c2 = calibration(taxa=clade2, upper=0.88, lower=0.86);
+    c3 = calibration(taxa=clade3, upper=0.35, lower=0.33);
+    calibrations ~ ConditionedMRCAPrior(calibrations=[c1, c2, c3]);
+    tree ~ CalibratedAgeDependentExtinctionTree(calibrations=calibrations, reproductiveNumber=R0,
+                                                lifetimeModel=lifetimeModel, rho=rho, n=100, stemAge=3.2);
+}

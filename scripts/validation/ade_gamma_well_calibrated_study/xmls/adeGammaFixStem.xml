@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Well-calibrated study, age-dependent extinction with Gamma lifetimes: STEM-conditioned scenario (adeGammaFixStem).
+     Fixed tree: TREE_$(tree_number) of the simulated tree file $(trees) (feast TreeFromNexusFile, no tree operators).
+     Estimates R0 and the Gamma lifetime shape and scale under the priors they were simulated from (lphyScripts/adeGammaFixStem.lphy).
+     Conditioned on the calibrated clades and on the origin, fixed at 3.2 by design (stemAge in the LPhy model).
+     The calibrated ages are a function of the fixed tree, so the calibration prior is a constant and is left out.
+     Run with -D "trees=<sim>/adeGammaFixStem_tree.trees,tree_number=<i>,init_R0=..,init_shape=..,init_scale=.." (3-runBEAST.sh,
+     run_euler.sbatch): the initial values are the true values of replicate i, a draw from its posterior.
+     Optional: chain_length (default 1000000), log_every (default 1000). -->
+<beast namespace="beast.base.core:beast.base.inference:beast.base.evolution.alignment:beast.base.evolution.tree" required="" version="2.8">
+
+    <!-- clade 1: leaf_45..leaf_50, calibrated to [0.32, 0.34] -->
+    <taxonset id="clade1" spec="TaxonSet">
+        <taxon id="leaf_45" spec="Taxon"/><taxon id="leaf_46" spec="Taxon"/><taxon id="leaf_47" spec="Taxon"/><taxon id="leaf_48" spec="Taxon"/><taxon id="leaf_49" spec="Taxon"/><taxon id="leaf_50" spec="Taxon"/>
+    </taxonset>
+    <!-- clade 2: leaf_45..leaf_55, calibrated to [0.86, 0.88] -->
+    <taxonset id="clade2" spec="TaxonSet">
+        <taxon idref="leaf_45"/><taxon idref="leaf_46"/><taxon idref="leaf_47"/><taxon idref="leaf_48"/><taxon idref="leaf_49"/><taxon idref="leaf_50"/><taxon id="leaf_51" spec="Taxon"/><taxon id="leaf_52" spec="Taxon"/><taxon id="leaf_53" spec="Taxon"/><taxon id="leaf_54" spec="Taxon"/><taxon id="leaf_55" spec="Taxon"/>
+    </taxonset>
+    <!-- clade 3: leaf_87..leaf_90, calibrated to [0.33, 0.35] -->
+    <taxonset id="clade3" spec="TaxonSet">
+        <taxon id="leaf_87" spec="Taxon"/><taxon id="leaf_88" spec="Taxon"/><taxon id="leaf_89" spec="Taxon"/><taxon id="leaf_90" spec="Taxon"/>
+    </taxonset>
+    <run id="MCMC" spec="MCMC" chainLength="$(chain_length=1000000)" storeEvery="1000">
+        <state id="State" spec="State">
+            <stateNode id="Tree" spec="feast.fileio.TreeFromNexusFile" fileName="$(trees)" treeIndex="$(tree_number)"
+                       IsLabelledNewick="true" adjustTipHeights="false"/>
+            <stateNode id="R0" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="$(init_R0)"/>
+            <stateNode id="shape" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="$(init_shape)"/>
+            <stateNode id="scale" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="$(init_scale)"/>
+        </state>
+        <distribution id="posterior" spec="CompoundDistribution">
+            <distribution id="prior" spec="CompoundDistribution">
+                <!-- R0 = 1 + add, add ~ LogNormal(-0.5, 0.5) -->
+                <distribution id="R0.prior" spec="beast.base.spec.inference.distribution.OffsetReal" offset="1.0" param="@R0">
+                    <distribution spec="beast.base.spec.inference.distribution.LogNormal">
+                        <M spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="-0.5"/>
+                        <S spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="0.5"/>
+                    </distribution>
+                </distribution>
+                <distribution id="shape.prior" spec="beast.base.spec.inference.distribution.LogNormal" param="@shape">
+                    <M spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="0.5"/>
+                    <S spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="0.5"/>
+                </distribution>
+                <distribution id="scale.prior" spec="beast.base.spec.inference.distribution.LogNormal" param="@scale">
+                    <M spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="-1.0"/>
+                    <S spec="beast.base.spec.inference.parameter.RealScalarParam" domain="PositiveReal" value="0.5"/>
+                </distribution>
+            </distribution>
+            <distribution id="likelihood" spec="CompoundDistribution">
+                <distribution id="treePrior" spec="calibratedcpp.CalibratedAgeDependentExtinctionModel" tree="@Tree"
+                              origin="3.2" conditionOnCalibrations="true">
+                    <calibrations idref="clade1"/>
+                    <calibrations idref="clade2"/>
+                    <calibrations idref="clade3"/>
+                    <lifetimeDistribution id="GammaLifetime" spec="beast.base.spec.inference.distribution.Gamma" alpha="@shape" theta="@scale"/>
+                    <rho spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="1.0"/>
+                    <reproductiveNumber idref="R0"/>
+                </distribution>
+            </distribution>
+        </distribution>
+
+        <operator id="AVMVN" spec="beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator" weight="3.0" beta="0.05">
+            <transformations spec="beast.base.spec.inference.operator.Transform$LogTransform"><f idref="R0"/></transformations>
+            <transformations spec="beast.base.spec.inference.operator.Transform$LogTransform"><f idref="shape"/></transformations>
+            <transformations spec="beast.base.spec.inference.operator.Transform$LogTransform"><f idref="scale"/></transformations>
+        </operator>
+        <operator id="R0.scale" spec="beast.base.spec.inference.operator.ScaleOperator" parameter="@R0" weight="1.0"/>
+        <operator id="shape.scale" spec="beast.base.spec.inference.operator.ScaleOperator" parameter="@shape" weight="1.0"/>
+        <operator id="scale.scale" spec="beast.base.spec.inference.operator.ScaleOperator" parameter="@scale" weight="1.0"/>
+
+        <logger id="ScreenLogger" spec="Logger" logEvery="50000">
+            <log idref="posterior"/>
+            <log idref="R0"/>
+            <log idref="shape"/>
+            <log idref="scale"/>
+        </logger>
+        <logger id="Logger" spec="Logger" fileName="$(filebase)-$(tree_number).log" logEvery="$(log_every=1000)">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+            <log idref="R0"/>
+            <log idref="shape"/>
+            <log idref="scale"/>
+        </logger>
+    </run>
+</beast>

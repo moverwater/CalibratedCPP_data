@@ -1,0 +1,24 @@
+# Shared matplotlib settings for every figure of "Unbiased Molecular Clock Dating with Fossil Calibrations".
+# Each plotting script loads this file (it searches its parent folders for paper.mplstyle)
+# before drawing; settings a script makes afterwards (sizes, line widths) still apply.
+
+# Helvetica everywhere, including math text. Arial and TeX Gyre Heros are metric-compatible
+# stand-ins for machines without Helvetica.
+font.family:        sans-serif
+font.sans-serif:    Helvetica, Arial, TeX Gyre Heros, Nimbus Sans, DejaVu Sans
+mathtext.fontset:   custom
+mathtext.rm:        sans
+mathtext.it:        sans:italic
+mathtext.bf:        sans:bold
+mathtext.sf:        sans
+mathtext.fallback:  stixsans
+
+# FreeType's native hinting of Helvetica.ttc fails ("FT_Load_Glyph ... division by zero") on
+# small mathtext superscripts, e.g. log-axis labels, whenever a figure is rasterised (PNG
+# output, or canvas.draw() for layout). The auto-hinter has no such problem; vector PDF
+# output is not hinted at all.
+text.hinting:       force_autohint
+
+# Embed fonts as TrueType (Type 42), not Type 3, so text stays selectable and editable.
+pdf.fonttype:       42
+ps.fonttype:        42

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+model {
+  taxa_clade1 = ["leaf_1", "leaf_2", "leaf_3", "leaf_4", "leaf_5", "leaf_6", "leaf_7", "leaf_8", "leaf_9", "leaf_10", "leaf_11"];
+  c1 = calibration(taxa=taxa_clade1, upper=10.5, lower=10.0);
+  taxa_clade2 = ["leaf_1", "leaf_2", "leaf_3", "leaf_4", "leaf_5", "leaf_6", "leaf_7", "leaf_8"];
+  c2 = calibration(taxa=taxa_clade2, upper=9.6, lower=9.4);
+  taxa_clade6 = ["leaf_1", "leaf_2", "leaf_3", "leaf_4", "leaf_5", "leaf_6"];
+  c6 = calibration(taxa=taxa_clade6, upper=8.0, lower=6.8);
+  taxa_clade8 = ["leaf_1", "leaf_2", "leaf_3", "leaf_4"];
+  c8 = calibration(taxa=taxa_clade8, upper=3.2, lower=2.0);
+  taxa_clade9 = ["leaf_1", "leaf_2", "leaf_3"];
+  c9 = calibration(taxa=taxa_clade9, upper=2.5, lower=1.7);
+  taxa_clade10 = ["leaf_1", "leaf_2"];
+  c10 = calibration(taxa=taxa_clade10, upper=2.5, lower=1.6);
+  taxa_clade7 = ["leaf_5", "leaf_6"];
+  c7 = calibration(taxa=taxa_clade7, upper=2.5, lower=1.8);
+  taxa_clade5 = ["leaf_7", "leaf_8"];
+  c5 = calibration(taxa=taxa_clade5, upper=9.5, lower=8.0);
+  taxa_clade3 = ["leaf_9", "leaf_10", "leaf_11"];
+  c3 = calibration(taxa=taxa_clade3, upper=5.0, lower=4.8);
+  taxa_clade4 = ["leaf_9", "leaf_10"];
+  c4 = calibration(taxa=taxa_clade4, upper=5.0, lower=4.0);
+  calibrations ~ ConditionedMRCAPrior(calibrations=[c1, c2, c6, c8, c9, c10, c7, c5, c3, c4]);
+  tree ~ CalibratedCPP(calibrations=calibrations, diversification=1.0, n=11, rho=0.1, turnover=0.0);
+}
+
+-->
+<beast namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.8">
+
+    <run id="MCMC" spec="MCMC" chainLength="200000000" preBurnin="100">
+        <state id="State" spec="State">
+            <stateNode id="tree" spec="beast.base.evolution.tree.TreeParser" IsLabelledNewick="true" newick="(((leaf_10:4.5828083571211975,leaf_9:4.5828083571211975):0.34830334325420775,leaf_11:4.931111700375405):5.337519236396357,((leaf_8:9.315282062591484,leaf_7:9.315282062591484):0.14716754062713022,((leaf_6:2.153783116053271,leaf_5:2.153783116053271):4.84822667059813,((leaf_3:2.236244948776226,(leaf_1:2.1685422000291896,leaf_2:2.1685422000291896):0.06770274874703652):0.5076879540012635,leaf_4:2.7439329027774897):4.258076883873912):2.460439816567213):0.8061813335531482):0.0;">
+                <taxonset id="TaxonSet" spec="TaxonSet">
+                    <taxon id="leaf_10" spec="Taxon"/>
+                    <taxon id="leaf_9" spec="Taxon"/>
+                    <taxon id="leaf_11" spec="Taxon"/>
+                    <taxon id="leaf_8" spec="Taxon"/>
+                    <taxon id="leaf_7" spec="Taxon"/>
+                    <taxon id="leaf_6" spec="Taxon"/>
+                    <taxon id="leaf_5" spec="Taxon"/>
+                    <taxon id="leaf_3" spec="Taxon"/>
+                    <taxon id="leaf_1" spec="Taxon"/>
+                    <taxon id="leaf_2" spec="Taxon"/>
+                    <taxon id="leaf_4" spec="Taxon"/>
+                </taxonset>
+            </stateNode>
+        </state>
+        <distribution id="posterior" spec="CompoundDistribution">
+            <distribution id="prior" spec="CompoundDistribution">
+                <distribution id="CalibrationPrior" spec="calibrationprior.CalibrationPrior" tree="@tree">
+                    <calibration id="CalibrationCladePrior" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet1" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_3"/>
+                            <taxon idref="leaf_4"/>
+                            <taxon idref="leaf_5"/>
+                            <taxon idref="leaf_6"/>
+                            <taxon idref="leaf_7"/>
+                            <taxon idref="leaf_8"/>
+                            <taxon idref="leaf_9"/>
+                            <taxon idref="leaf_10"/>
+                            <taxon idref="leaf_11"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="10.5"/>
+                        <lowerAge id="RealScalarParam1" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="10.0"/>
+                        <confidenceLevel id="RealScalarParam2" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior1" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet2" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_3"/>
+                            <taxon idref="leaf_4"/>
+                            <taxon idref="leaf_5"/>
+                            <taxon idref="leaf_6"/>
+                            <taxon idref="leaf_7"/>
+                            <taxon idref="leaf_8"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam3" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="9.6"/>
+                        <lowerAge id="RealScalarParam4" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="9.4"/>
+                        <confidenceLevel id="RealScalarParam5" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior2" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet3" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_3"/>
+                            <taxon idref="leaf_4"/>
+                            <taxon idref="leaf_5"/>
+                            <taxon idref="leaf_6"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam6" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="8.0"/>
+                        <lowerAge id="RealScalarParam7" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="6.8"/>
+                        <confidenceLevel id="RealScalarParam8" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior3" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet4" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_3"/>
+                            <taxon idref="leaf_4"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam9" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="3.2"/>
+                        <lowerAge id="RealScalarParam10" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.0"/>
+                        <confidenceLevel id="RealScalarParam11" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior4" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet5" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_3"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam12" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.5"/>
+                        <lowerAge id="RealScalarParam13" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.7"/>
+                        <confidenceLevel id="RealScalarParam14" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior5" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet6" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam15" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.5"/>
+                        <lowerAge id="RealScalarParam16" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.6"/>
+                        <confidenceLevel id="RealScalarParam17" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior6" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet7" spec="TaxonSet">
+                            <taxon idref="leaf_5"/>
+                            <taxon idref="leaf_6"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam18" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.5"/>
+                        <lowerAge id="RealScalarParam19" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.8"/>
+                        <confidenceLevel id="RealScalarParam20" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior7" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet8" spec="TaxonSet">
+                            <taxon idref="leaf_7"/>
+                            <taxon idref="leaf_8"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam21" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="9.5"/>
+                        <lowerAge id="RealScalarParam22" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="8.0"/>
+                        <confidenceLevel id="RealScalarParam23" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior8" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet9" spec="TaxonSet">
+                            <taxon idref="leaf_9"/>
+                            <taxon idref="leaf_10"/>
+                            <taxon idref="leaf_11"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam24" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="5.0"/>
+                        <lowerAge id="RealScalarParam25" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="4.8"/>
+                        <confidenceLevel id="RealScalarParam26" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior9" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet10" spec="TaxonSet">
+                            <taxon idref="leaf_9"/>
+                            <taxon idref="leaf_10"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam27" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="5.0"/>
+                        <lowerAge id="RealScalarParam28" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="4.0"/>
+                        <confidenceLevel id="RealScalarParam29" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                </distribution>
+            </distribution>
+            <distribution id="likelihood" spec="CompoundDistribution">
+                <distribution id="CalibratedBirthDeathSkylineModel" spec="calibratedcpp.CalibratedBirthDeathSkylineModel" conditionOnRoot="true" tree="@tree">
+                    <diversificationRate id="SkylineParameter" spec="calibratedcpp.SkylineParameter">
+                        <values id="RealScalarParam30" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="1.0"/>
+                    </diversificationRate>
+                    <turnover id="SkylineParameter1" spec="calibratedcpp.SkylineParameter">
+                        <values id="RealScalarParam31" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real"/>
+                    </turnover>
+                    <rho id="RealScalarParam32" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="0.1"/>
+                    <calibrations idref="TaxonSet1"/>
+                    <calibrations idref="TaxonSet2"/>
+                    <calibrations idref="TaxonSet3"/>
+                    <calibrations idref="TaxonSet4"/>
+                    <calibrations idref="TaxonSet5"/>
+                    <calibrations idref="TaxonSet6"/>
+                    <calibrations idref="TaxonSet7"/>
+                    <calibrations idref="TaxonSet8"/>
+                    <calibrations idref="TaxonSet9"/>
+                    <calibrations idref="TaxonSet10"/>
+                </distribution>
+            </distribution>
+        </distribution>
+        <operator id="tree.intervalScale" spec="beast.base.spec.evolution.operator.IntervalScaleOperator" scaleFactor="0.1" tree="@tree" weight="5.011872336272722"/>
+        <operator id="tree.narrowExchange" spec="Exchange" tree="@tree" weight="5.011872336272722"/>
+        <operator id="tree.rootAgeScale" spec="beast.base.spec.evolution.operator.ScaleTreeOperator" rootOnly="true" tree="@tree" upper="0.975" weight="1.0"/>
+        <operator id="tree.subtreeSlide" spec="kernel.BactrianSubtreeSlide" size="1.0268630936771763" tree="@tree" weight="5.011872336272722"/>
+        <operator id="tree.uniform" spec="kernel.BactrianNodeOperator" tree="@tree" weight="5.011872336272722"/>
+        <operator id="tree.wideExchange" spec="Exchange" isNarrow="false" tree="@tree" weight="1.5848931924611136"/>
+        <operator id="tree.wilsonBalding" spec="WilsonBalding" tree="@tree" weight="1.5848931924611136"/>
+        <logger id="ScreenLogger" spec="Logger" logEvery="5000000">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+        </logger>
+        <logger id="Logger" spec="Logger" fileName="test_calibration_prior.log" logEvery="50000">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+            <log id="TreeStatLogger" spec="beast.base.evolution.tree.TreeStatLogger" tree="@tree"/>
+            <log idref="CalibrationPrior"/>
+        </logger>
+        <logger id="tree.treeLogger" spec="Logger" fileName="test_calibration_prior.trees" logEvery="50000" mode="tree">
+            <log idref="tree"/>
+        </logger>
+    </run>
+
+</beast>
+

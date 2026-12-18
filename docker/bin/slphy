@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# LPhy's command-line simulator with CalibratedCPP: slphy [-r N] model.lphy (writes to the working directory)
+exec java ${JAVA_OPTS:-} -Djava.awt.headless=true \
+    -cp "${CALIBRATEDCPP_HOME:-/opt/calibratedcpp}/lphy/lib/*" lphy.core.simulator.SLPhy "$@"

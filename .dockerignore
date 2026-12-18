@@ -1,0 +1,6 @@
+# The image holds the tools only; the repository is mounted at /work at run time.
+*
+!Dockerfile
+!docker/
+!scripts/requirements.txt
+!scripts/cats/build_moddir_linux.sh

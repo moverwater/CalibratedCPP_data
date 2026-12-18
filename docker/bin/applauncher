@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# BEAST 2.7.7 applauncher with the packages installed in the image (TreeStat2): applauncher TreeStat ...
+export JAVA_TOOL_OPTIONS="-Dbeast.user.package.dir=/opt/beast2.7-packages -Djava.awt.headless=true ${JAVA_TOOL_OPTIONS:-}"
+exec "${BEAST27_HOME:-/opt/beast2.7}/bin/applauncher" "$@" 2> >(grep -v '^Picked up JAVA_TOOL_OPTIONS' >&2)

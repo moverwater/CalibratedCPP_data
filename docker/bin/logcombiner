@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# BEAST 2.8 LogCombiner, from the same jars as the chains: logcombiner -b BURNIN -log a.log -log b.log -o out.log
+exec java ${JAVA_OPTS:-} -Djava.awt.headless=true \
+    --module-path "${MODDIR:-/opt/calibratedcpp/moddir}" --add-modules ALL-MODULE-PATH \
+    -m beast.fx/beastfx.app.tools.LogCombiner "$@"

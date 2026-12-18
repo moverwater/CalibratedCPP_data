@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: >-
+  If you use these data or scripts, please cite the paper and this archive.
+type: dataset
+title: >-
+  Data and scripts for "Unbiased Molecular Clock Dating with Fossil Calibrations"
+authors:
+  - family-names: Overwater
+    given-names: Marcus
+    affiliation: ETH Zurich; SIB Swiss Institute of Bioinformatics
+  - family-names: Li
+    given-names: Yutong
+    affiliation: University of Auckland
+  - family-names: Harris
+    given-names: Simon
+    affiliation: University of Auckland
+  - family-names: Bouckaert
+    given-names: Remco
+    affiliation: University of Auckland
+  - family-names: Ho
+    given-names: Simon
+    affiliation: University of Sydney
+  - family-names: Drummond
+    given-names: Alexei
+    affiliation: University of Auckland
+keywords:
+  - molecular dating
+  - fossil calibrations
+  - coalescent point process
+  - BEAST 2
+  - phylogenetics
+references:
+  - type: software
+    title: CalibratedCPP
+    url: https://github.com/BEAST2-Dev/CalibratedCPP
+    license: GPL-3.0-only

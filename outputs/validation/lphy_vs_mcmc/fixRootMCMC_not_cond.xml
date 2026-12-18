@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+model {
+  taxa_root = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "leaf_1", "leaf_2", "leaf_45", "leaf_46", "leaf_47", "leaf_48", "leaf_49", "leaf_50", "leaf_51", "leaf_52", "leaf_53", "leaf_54", "leaf_55", "leaf_87", "leaf_88", "leaf_89", "leaf_90"];
+  cRoot = calibration(taxa=taxa_root, upper=3.001, lower=3.0);
+  taxa_clade1 = ["leaf_1", "leaf_2"];
+  cClade1 = calibration(taxa=taxa_clade1, upper=1.001, lower=1.0);
+  taxa_clade2 = ["leaf_45", "leaf_46", "leaf_47", "leaf_48", "leaf_49", "leaf_50", "leaf_51"];
+  cClade2 = calibration(taxa=taxa_clade2, upper=1.201, lower=1.2);
+  taxa_clade3 = ["leaf_45", "leaf_46", "leaf_47", "leaf_48", "leaf_49", "leaf_50", "leaf_51", "leaf_52", "leaf_53", "leaf_54", "leaf_55"];
+  cClade3 = calibration(taxa=taxa_clade3, upper=1.501, lower=1.5);
+  taxa_clade4 = ["leaf_87", "leaf_88", "leaf_89", "leaf_90"];
+  cClade4 = calibration(taxa=taxa_clade4, upper=2.001, lower=2.0);
+  calibrations ~ ConditionedMRCAPrior(calibrations=[cRoot, cClade1, cClade2, cClade3, cClade4]);
+  tree ~ CalibratedCPP(calibrations=calibrations, lambda=2.0, mu=1.0, n=100, rho=0.1);
+}
+
+-->
+<beast namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.8">
+
+    <run id="MCMC" spec="MCMC" chainLength="20000000" preBurnin="990">
+        <state id="State" spec="State">
+            <stateNode id="tree" spec="beast.base.evolution.tree.TreeParser" IsLabelledNewick="true" newick="(((((27:2.1331802312173065,(((47:1.2408779080302441,((76:0.05476869652561467,72:0.05476869652561467):0.827431519429609,8:0.8822002159552237):0.3586776920750204):0.8500501622451218,(57:2.001986156275534,(50:0.6447948722278487,61:0.6447948722278487):1.3571912840476852):0.08894191399983198):0.039809117607328304,(73:2.072176534280071,(10:0.03194540956052637,37:0.03194540956052637):2.040231124719545):0.05856065360262308):0.002443043334612316):0.5694095032650623,(35:2.3573119520044803,((28:0.08285929877387488,40:0.08285929877387488):2.106341862558331,23:2.189201161332206):0.1681107906722743):0.34527778247788854):0.09308406956042203,((63:1.9025394491498229,9:1.9025394491498229):0.7584659836947105,74:2.6610054328445334):0.13466837119825747):0.1561697090898182,(((((((43:1.182698538271525,(77:0.6699227100043571,69:0.6699227100043571):0.5127758282671678):1.0036094714506043,((leaf_2:1.0009918965845894,leaf_1:1.0009918965845894):0.0711051711658528,71:1.0720970677504422):1.114210941971687):0.32109506797272847,((leaf_90:2.0004969366104666,(leaf_87:1.2026764972851285,(leaf_88:0.49385741504004216,leaf_89:0.49385741504004216):0.7088190822450864):0.7978204393253381):0.3570588825725025,((49:1.020246254655627,(1:0.44607034383637845,48:0.44607034383637845):0.5741759108192486):1.1556709902344684,(((36:1.288756985767453,66:1.288756985767453):0.7279700836648717,56:2.0167270694323247):0.016970637872290695,(((30:0.7966134341574643,(6:0.779034838243529,54:0.779034838243529):0.01757859591393529):0.10721969026582312,7:0.9038331244232874):0.7146517523833408,(25:1.3823723370288328,19:1.3823723370288328):0.23611253977779545):0.4152128304979872):0.14221953758548):0.18163857429287367):0.14984725851188863):0.13156918600489131,(78:0.37646779127421753,59:0.37646779127421753):2.2625044724255314):0.11536755297287726,(15:2.734232053393891,3:2.734232053393891):0.020107763278735202):0.07937015991210083,(((((21:1.3261245490293858,(29:0.6081292454097676,60:0.6081292454097676):0.7179953036196182):0.03202881495565335,42:1.3581533639850392):0.18658898003032443,82:1.5447423440153636):0.30047496528157636,80:1.84521730929694):0.8365687869677454,55:2.6817860962646853):0.15192388032004178):0.07484734907003743,((((((((62:0.6482139328364915,67:0.6482139328364915):0.12095040653598366,46:0.7691643393724752):0.0873114806962173,(31:0.7982423840446425,81:0.7982423840446425):0.058233436024049956):0.9125213704968403,(45:0.054583991694272034,0:0.054583991694272034):1.7144131988712608):0.3130477930727671,12:2.0820449836383):0.2344738464540903,(5:2.309610953239734,(51:0.61281362738385,44:0.61281362738385):1.696797325855884):0.006907876852656258):0.28486030001005025,(68:2.2937594967406403,(70:0.7235010925756106,52:0.7235010925756106):1.5702584041650298):0.3076196333618002):0.07019673874044674,(((2:1.9716218012100228,64:1.9716218012100228):0.30386358091776855,41:2.2754853821277914):0.28581775108109664,(((39:0.39811352053242044,58:0.39811352053242044):1.4264703096055358,(38:0.4534883973261309,22:0.4534883973261309):1.3710954328118254):0.5247774441112716,(((24:0.312990701971019,11:0.312990701971019):1.464559267942436,(34:1.310207411144887,18:1.310207411144887):0.467342558768568):0.26296241332671455,((26:0.8361573373865187,32:0.8361573373865187):0.6389907136246681,(79:0.8576263727418545,75:0.8576263727418545):0.6175216782693322):0.5653643322289827):0.3088488910090583):0.21194185895966022):0.1102727356339992):0.23698145681187732):0.04328618747784452):0.04830628876312382,((16:1.9302375699479544,(20:1.7312362135692125,((13:1.5063875522170798,4:1.5063875522170798):0.15756768576583857,53:1.6639552379829183):0.0672809755862942):0.19900135637874183):0.2875809540316763,(14:1.9267776128317136,((65:0.9072827003097588,(17:0.4468770333366323,33:0.4468770333366323):0.46040566697312646):0.7687461678130554,(leaf_53:1.5002070256544116,((leaf_54:1.2611820973338181,(((leaf_45:0.24344778806928308,leaf_47:0.24344778806928308):0.5462756129921631,(leaf_50:0.26155773466252596,leaf_49:0.26155773466252596):0.5281656663989202):0.4107672460190118,(leaf_46:1.1624404317976214,(leaf_48:0.8741519612850556,leaf_51:0.8741519612850556):0.2882884705125658):0.038050215282836586):0.0606914502533602):0.07459381885179073,(leaf_52:1.1756227595366728,leaf_55:1.1756227595366728):0.16015315664893603):0.16443110946880268):0.1758218424684026):0.2507487447088994):0.2910409111479171):0.7823312779161022):0.0;">
+                <taxonset id="TaxonSet" spec="TaxonSet">
+                    <taxon id="27" spec="Taxon"/>
+                    <taxon id="47" spec="Taxon"/>
+                    <taxon id="76" spec="Taxon"/>
+                    <taxon id="72" spec="Taxon"/>
+                    <taxon id="8" spec="Taxon"/>
+                    <taxon id="57" spec="Taxon"/>
+                    <taxon id="50" spec="Taxon"/>
+                    <taxon id="61" spec="Taxon"/>
+                    <taxon id="73" spec="Taxon"/>
+                    <taxon id="10" spec="Taxon"/>
+                    <taxon id="37" spec="Taxon"/>
+                    <taxon id="35" spec="Taxon"/>
+                    <taxon id="28" spec="Taxon"/>
+                    <taxon id="40" spec="Taxon"/>
+                    <taxon id="23" spec="Taxon"/>
+                    <taxon id="63" spec="Taxon"/>
+                    <taxon id="9" spec="Taxon"/>
+                    <taxon id="74" spec="Taxon"/>
+                    <taxon id="43" spec="Taxon"/>
+                    <taxon id="77" spec="Taxon"/>
+                    <taxon id="69" spec="Taxon"/>
+                    <taxon id="leaf_2" spec="Taxon"/>
+                    <taxon id="leaf_1" spec="Taxon"/>
+                    <taxon id="71" spec="Taxon"/>
+                    <taxon id="leaf_90" spec="Taxon"/>
+                    <taxon id="leaf_87" spec="Taxon"/>
+                    <taxon id="leaf_88" spec="Taxon"/>
+                    <taxon id="leaf_89" spec="Taxon"/>
+                    <taxon id="49" spec="Taxon"/>
+                    <taxon id="1" spec="Taxon"/>
+                    <taxon id="48" spec="Taxon"/>
+                    <taxon id="36" spec="Taxon"/>
+                    <taxon id="66" spec="Taxon"/>
+                    <taxon id="56" spec="Taxon"/>
+                    <taxon id="30" spec="Taxon"/>
+                    <taxon id="6" spec="Taxon"/>
+                    <taxon id="54" spec="Taxon"/>
+                    <taxon id="7" spec="Taxon"/>
+                    <taxon id="25" spec="Taxon"/>
+                    <taxon id="19" spec="Taxon"/>
+                    <taxon id="78" spec="Taxon"/>
+                    <taxon id="59" spec="Taxon"/>
+                    <taxon id="15" spec="Taxon"/>
+                    <taxon id="3" spec="Taxon"/>
+                    <taxon id="21" spec="Taxon"/>
+                    <taxon id="29" spec="Taxon"/>
+                    <taxon id="60" spec="Taxon"/>
+                    <taxon id="42" spec="Taxon"/>
+                    <taxon id="82" spec="Taxon"/>
+                    <taxon id="80" spec="Taxon"/>
+                    <taxon id="55" spec="Taxon"/>
+                    <taxon id="62" spec="Taxon"/>
+                    <taxon id="67" spec="Taxon"/>
+                    <taxon id="46" spec="Taxon"/>
+                    <taxon id="31" spec="Taxon"/>
+                    <taxon id="81" spec="Taxon"/>
+                    <taxon id="45" spec="Taxon"/>
+                    <taxon id="0" spec="Taxon"/>
+                    <taxon id="12" spec="Taxon"/>
+                    <taxon id="5" spec="Taxon"/>
+                    <taxon id="51" spec="Taxon"/>
+                    <taxon id="44" spec="Taxon"/>
+                    <taxon id="68" spec="Taxon"/>
+                    <taxon id="70" spec="Taxon"/>
+                    <taxon id="52" spec="Taxon"/>
+                    <taxon id="2" spec="Taxon"/>
+                    <taxon id="64" spec="Taxon"/>
+                    <taxon id="41" spec="Taxon"/>
+                    <taxon id="39" spec="Taxon"/>
+                    <taxon id="58" spec="Taxon"/>
+                    <taxon id="38" spec="Taxon"/>
+                    <taxon id="22" spec="Taxon"/>
+                    <taxon id="24" spec="Taxon"/>
+                    <taxon id="11" spec="Taxon"/>
+                    <taxon id="34" spec="Taxon"/>
+                    <taxon id="18" spec="Taxon"/>
+                    <taxon id="26" spec="Taxon"/>
+                    <taxon id="32" spec="Taxon"/>
+                    <taxon id="79" spec="Taxon"/>
+                    <taxon id="75" spec="Taxon"/>
+                    <taxon id="16" spec="Taxon"/>
+                    <taxon id="20" spec="Taxon"/>
+                    <taxon id="13" spec="Taxon"/>
+                    <taxon id="4" spec="Taxon"/>
+                    <taxon id="53" spec="Taxon"/>
+                    <taxon id="14" spec="Taxon"/>
+                    <taxon id="65" spec="Taxon"/>
+                    <taxon id="17" spec="Taxon"/>
+                    <taxon id="33" spec="Taxon"/>
+                    <taxon id="leaf_53" spec="Taxon"/>
+                    <taxon id="leaf_54" spec="Taxon"/>
+                    <taxon id="leaf_45" spec="Taxon"/>
+                    <taxon id="leaf_47" spec="Taxon"/>
+                    <taxon id="leaf_50" spec="Taxon"/>
+                    <taxon id="leaf_49" spec="Taxon"/>
+                    <taxon id="leaf_46" spec="Taxon"/>
+                    <taxon id="leaf_48" spec="Taxon"/>
+                    <taxon id="leaf_51" spec="Taxon"/>
+                    <taxon id="leaf_52" spec="Taxon"/>
+                    <taxon id="leaf_55" spec="Taxon"/>
+                </taxonset>
+            </stateNode>
+        </state>
+        <distribution id="posterior" spec="CompoundDistribution">
+            <distribution id="prior" spec="CompoundDistribution">
+                <distribution id="CalibrationPrior" spec="calibrationprior.CalibrationPrior" tree="@tree">
+                    <calibration id="CalibrationCladePrior" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet1" spec="TaxonSet">
+                            <taxon idref="0"/>
+                            <taxon idref="1"/>
+                            <taxon idref="2"/>
+                            <taxon idref="3"/>
+                            <taxon idref="4"/>
+                            <taxon idref="5"/>
+                            <taxon idref="6"/>
+                            <taxon idref="7"/>
+                            <taxon idref="8"/>
+                            <taxon idref="9"/>
+                            <taxon idref="10"/>
+                            <taxon idref="11"/>
+                            <taxon idref="12"/>
+                            <taxon idref="13"/>
+                            <taxon idref="14"/>
+                            <taxon idref="15"/>
+                            <taxon idref="16"/>
+                            <taxon idref="17"/>
+                            <taxon idref="18"/>
+                            <taxon idref="19"/>
+                            <taxon idref="20"/>
+                            <taxon idref="21"/>
+                            <taxon idref="22"/>
+                            <taxon idref="23"/>
+                            <taxon idref="24"/>
+                            <taxon idref="25"/>
+                            <taxon idref="26"/>
+                            <taxon idref="27"/>
+                            <taxon idref="28"/>
+                            <taxon idref="29"/>
+                            <taxon idref="30"/>
+                            <taxon idref="31"/>
+                            <taxon idref="32"/>
+                            <taxon idref="33"/>
+                            <taxon idref="34"/>
+                            <taxon idref="35"/>
+                            <taxon idref="36"/>
+                            <taxon idref="37"/>
+                            <taxon idref="38"/>
+                            <taxon idref="39"/>
+                            <taxon idref="40"/>
+                            <taxon idref="41"/>
+                            <taxon idref="42"/>
+                            <taxon idref="43"/>
+                            <taxon idref="44"/>
+                            <taxon idref="45"/>
+                            <taxon idref="46"/>
+                            <taxon idref="47"/>
+                            <taxon idref="48"/>
+                            <taxon idref="49"/>
+                            <taxon idref="50"/>
+                            <taxon idref="51"/>
+                            <taxon idref="52"/>
+                            <taxon idref="53"/>
+                            <taxon idref="54"/>
+                            <taxon idref="55"/>
+                            <taxon idref="56"/>
+                            <taxon idref="57"/>
+                            <taxon idref="58"/>
+                            <taxon idref="59"/>
+                            <taxon idref="60"/>
+                            <taxon idref="61"/>
+                            <taxon idref="62"/>
+                            <taxon idref="63"/>
+                            <taxon idref="64"/>
+                            <taxon idref="65"/>
+                            <taxon idref="66"/>
+                            <taxon idref="67"/>
+                            <taxon idref="68"/>
+                            <taxon idref="69"/>
+                            <taxon idref="70"/>
+                            <taxon idref="71"/>
+                            <taxon idref="72"/>
+                            <taxon idref="73"/>
+                            <taxon idref="74"/>
+                            <taxon idref="75"/>
+                            <taxon idref="76"/>
+                            <taxon idref="77"/>
+                            <taxon idref="78"/>
+                            <taxon idref="79"/>
+                            <taxon idref="80"/>
+                            <taxon idref="81"/>
+                            <taxon idref="82"/>
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                            <taxon idref="leaf_45"/>
+                            <taxon idref="leaf_46"/>
+                            <taxon idref="leaf_47"/>
+                            <taxon idref="leaf_48"/>
+                            <taxon idref="leaf_49"/>
+                            <taxon idref="leaf_50"/>
+                            <taxon idref="leaf_51"/>
+                            <taxon idref="leaf_52"/>
+                            <taxon idref="leaf_53"/>
+                            <taxon idref="leaf_54"/>
+                            <taxon idref="leaf_55"/>
+                            <taxon idref="leaf_87"/>
+                            <taxon idref="leaf_88"/>
+                            <taxon idref="leaf_89"/>
+                            <taxon idref="leaf_90"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="3.001"/>
+                        <lowerAge id="RealScalarParam1" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="3.0"/>
+                        <confidenceLevel id="RealScalarParam2" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior1" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet2" spec="TaxonSet">
+                            <taxon idref="leaf_1"/>
+                            <taxon idref="leaf_2"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam3" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.001"/>
+                        <lowerAge id="RealScalarParam4" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.0"/>
+                        <confidenceLevel id="RealScalarParam5" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior2" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet3" spec="TaxonSet">
+                            <taxon idref="leaf_45"/>
+                            <taxon idref="leaf_46"/>
+                            <taxon idref="leaf_47"/>
+                            <taxon idref="leaf_48"/>
+                            <taxon idref="leaf_49"/>
+                            <taxon idref="leaf_50"/>
+                            <taxon idref="leaf_51"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam6" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.201"/>
+                        <lowerAge id="RealScalarParam7" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.2"/>
+                        <confidenceLevel id="RealScalarParam8" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior3" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet4" spec="TaxonSet">
+                            <taxon idref="leaf_45"/>
+                            <taxon idref="leaf_46"/>
+                            <taxon idref="leaf_47"/>
+                            <taxon idref="leaf_48"/>
+                            <taxon idref="leaf_49"/>
+                            <taxon idref="leaf_50"/>
+                            <taxon idref="leaf_51"/>
+                            <taxon idref="leaf_52"/>
+                            <taxon idref="leaf_53"/>
+                            <taxon idref="leaf_54"/>
+                            <taxon idref="leaf_55"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam9" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.501"/>
+                        <lowerAge id="RealScalarParam10" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="1.5"/>
+                        <confidenceLevel id="RealScalarParam11" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                    <calibration id="CalibrationCladePrior4" spec="calibrationprior.CalibrationCladePrior">
+                        <taxa id="TaxonSet5" spec="TaxonSet">
+                            <taxon idref="leaf_87"/>
+                            <taxon idref="leaf_88"/>
+                            <taxon idref="leaf_89"/>
+                            <taxon idref="leaf_90"/>
+                        </taxa>
+                        <upperAge id="RealScalarParam12" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.001"/>
+                        <lowerAge id="RealScalarParam13" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="NonNegativeReal" value="2.0"/>
+                        <confidenceLevel id="RealScalarParam14" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="UnitInterval" value="0.9"/>
+                    </calibration>
+                </distribution>
+            </distribution>
+            <distribution id="likelihood" spec="CompoundDistribution">
+                <distribution id="CalibratedBirthDeathSkylineModel" spec="calibratedcpp.CalibratedBirthDeathSkylineModel" conditionOnCalibrations="false" conditionOnRoot="true" tree="@tree">
+                    <birthRate id="SkylineParameter" spec="calibratedcpp.SkylineParameter">
+                        <values id="RealScalarParam15" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="2.0"/>
+                    </birthRate>
+                    <deathRate id="SkylineParameter1" spec="calibratedcpp.SkylineParameter">
+                        <values id="RealScalarParam16" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="1.0"/>
+                    </deathRate>
+                    <rho id="RealScalarParam17" spec="beast.base.spec.inference.parameter.RealScalarParam" domain="Real" value="0.1"/>
+                    <calibrations idref="TaxonSet1"/>
+                    <calibrations idref="TaxonSet2"/>
+                    <calibrations idref="TaxonSet3"/>
+                    <calibrations idref="TaxonSet4"/>
+                    <calibrations idref="TaxonSet5"/>
+                </distribution>
+            </distribution>
+        </distribution>
+        <operator id="tree.intervalScale" spec="beast.base.spec.evolution.operator.IntervalScaleOperator" scaleFactor="0.1" tree="@tree" weight="24.942767367291083"/>
+        <operator id="tree.narrowExchange" spec="Exchange" tree="@tree" weight="24.942767367291083"/>
+        <operator id="tree.rootAgeScale" spec="beast.base.spec.evolution.operator.ScaleTreeOperator" rootOnly="true" tree="@tree" upper="0.975" weight="1.0"/>
+        <operator id="tree.subtreeSlide" spec="kernel.BactrianSubtreeSlide" size="0.30001498018957334" tree="@tree" weight="24.942767367291083"/>
+        <operator id="tree.uniform" spec="kernel.BactrianNodeOperator" tree="@tree" weight="24.942767367291083"/>
+        <operator id="tree.wideExchange" spec="Exchange" isNarrow="false" tree="@tree" weight="2.5068424421341002"/>
+        <operator id="tree.wilsonBalding" spec="WilsonBalding" tree="@tree" weight="2.5068424421341002"/>
+        <logger id="ScreenLogger" spec="Logger" logEvery="200000">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+        </logger>
+        <logger id="Logger" spec="Logger" fileName="fixRootMCMC_not_cond.log" logEvery="2000">
+            <log idref="posterior"/>
+            <log idref="likelihood"/>
+            <log idref="prior"/>
+            <log id="TreeStatLogger" spec="beast.base.evolution.tree.TreeStatLogger" tree="@tree"/>
+            <log idref="CalibrationPrior"/>
+        </logger>
+        <logger id="tree.treeLogger" spec="Logger" fileName="fixRootMCMC_not_cond.trees" logEvery="2000" mode="tree">
+            <log idref="tree"/>
+        </logger>
+    </run>
+
+</beast>
+

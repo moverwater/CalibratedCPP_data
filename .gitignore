@@ -1,0 +1,30 @@
+# MCMC and simulation output: kept in the release's .zip files (release-assets/, made by
+# scripts/outputs_archive.py pack), with their checksums in outputs/SHA256SUMS. Unpack them with
+# ./reproduce.sh unpack.
+*.log
+*.trees
+release-assets/
+
+# State files of finished chains (only needed to resume a chain)
+*.state
+*.state.new
+
+# Run records and Slurm output of cluster runs (node names, paths); not needed to reproduce
+# anything: the felid chains' seeds are in scripts/cats/felid_seeds.tsv
+*.run.txt
+slurm-*.out
+
+# BEAST console output written by ./reproduce.sh next to each chain
+*.beast.out
+outputs/validation/ade_gamma_well_calibrated_study/*/logs/*.out
+outputs/validation/ade_gamma_well_calibrated_study/*/*.bak-*/
+
+# Runtime jars for the felid chains without the container (scripts/cats/build_moddir_linux.sh);
+# the container has them, and outputs/felids/reruns/moddir.sha256 lists those of the paper's chains
+scripts/cats/moddir-linux/
+
+# Caches
+.DS_Store
+__pycache__/
+.ages_*.npy
+*.sif

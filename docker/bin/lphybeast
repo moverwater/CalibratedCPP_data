@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# LPhyBEAST with the CalibratedCPP extension: lphybeast convert [-r N] [-l LENGTH] [-o out.xml] model.lphy
+exec java ${JAVA_OPTS:-} -Djava.awt.headless=true -Dpicocli.disable.closures=true \
+    --module-path "${CALIBRATEDCPP_HOME:-/opt/calibratedcpp}/lphybeast" --add-modules ALL-MODULE-PATH \
+    -m calibratedcpp.lphybeast/calibratedcpp.lphybeast.CalibratedCPPLPhyBeastMain "$@"

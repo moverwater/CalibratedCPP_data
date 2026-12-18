@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# BEAST 2.8 TreeAnnotator with the CCD package (for -topology CCD0)
+CCD="$(ls "${CALIBRATEDCPP_HOME:-/opt/calibratedcpp}"/ccd/*.jar | tr '\n' ':')"
+exec java ${JAVA_OPTS:--Xmx4g} -Djava.awt.headless=true \
+    --module-path "${MODDIR:-/opt/calibratedcpp/moddir}:$CCD" --add-modules ALL-MODULE-PATH \
+    -m beast.fx/beastfx.app.treeannotator.TreeAnnotator "$@"

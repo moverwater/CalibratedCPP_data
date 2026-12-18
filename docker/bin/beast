@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# BEAST (2.8, from the CalibratedCPP build) with CalibratedCPP: beast [BEAST options] file.xml
+# Module path: the runtime jars (MODDIR) and the extra packages (feast).
+EXTRA="$(ls "${CALIBRATEDCPP_HOME:-/opt/calibratedcpp}"/beast-extra/*.jar 2>/dev/null | tr '\n' ':')"
+exec java ${JAVA_OPTS:--Xss256m} -Djava.awt.headless=true \
+    --module-path "${MODDIR:-/opt/calibratedcpp/moddir}:${EXTRA%:}" --add-modules ALL-MODULE-PATH \
+    -m beast.base/beast.base.minimal.BeastMain "$@"

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Print the versions of everything in the image (also written to reproduce.sh's provenance records).
+set -u
+H="${CALIBRATEDCPP_HOME:-/opt/calibratedcpp}"
+echo "image:          ${CALIBRATEDCPP_IMAGE:-calibratedcpp-repro}"
+echo "CalibratedCPP:  $(cat "$H/CALIBRATEDCPP_COMMIT")"
+echo "java:           $(java -version 2>&1 | head -1)"
+echo "beast-base:     $(ls "$H"/moddir | grep -o '^beast-base-.*\.jar')"
+echo "ccd:            $(ls "$H"/ccd)"
+echo "feast:          $(ls "$H"/beast-extra)"
+echo "BEAST 2.7:      $(ls "${BEAST27_HOME:-/opt/beast2.7}"/lib 2>/dev/null | grep -m1 -i 'launcher' || echo '?') + $(ls /opt/beast2.7-packages 2>/dev/null | tr '\n' ' ')"
+echo "python:         $(python3 --version 2>&1)"
+python3 - <<'PY'
+import importlib.metadata as m
+print("python pkgs:    " + ", ".join(f"{p}=={m.version(p)}" for p in ("numpy", "scipy", "matplotlib", "pandas", "seaborn")))
+PY

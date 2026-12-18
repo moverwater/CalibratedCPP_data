@@ -1,0 +1,44 @@
+data {
+  D = readNexus(file="../nexus/primates_400loci.nex");
+  codon = D.charset(["1-.\3", "2-.\3", "3-.\3"]);
+  L = codon.nchar();
+  nPart = length(codon);
+  L1 = L[0];
+  taxa = D.taxa();
+  n = ntaxa(taxa=taxa);
+}
+model {
+  π ~ Dirichlet(conc=[3.0, 3.0, 3.0, 3.0], replicates=nPart);
+  kappa ~ LogNormal(meanlog=1.0, sdlog=1.25, replicates=nPart);
+  r ~ WeightedDirichlet(conc=rep(element=1.0, times=nPart), weights=L);
+  gamma ~ LogNormal(meanlog=0, sdlog=2);
+  siteRates ~ DiscretizeGamma(shape=gamma, ncat=4, replicates=L1);
+  Euarchontoglires = D.getTaxaNames();
+  cEuarchontoglires = calibration(taxa=Euarchontoglires, upper=125.816, lower=65.79);
+  Strepsirrhini = ["Microcebus_murinus", "Propithecus_coquereli", "Otolemur_garnettii"];
+  cStrepsirrhini = calibration(taxa=Strepsirrhini, upper=55.8, lower=36.573);
+  Cercopithecidae = ["Colobus_angolensis_palliatus", "Piliocolobus_tephrosceles", "Rhinopithecus_bieti", "Rhinopithecus_roxellana", "Chlorocebus_sabaeus", "Macaca_nemestrina", "Macaca_fascicularis", "Macaca_mulatta", "Cercocebus_atys", "Mandrillus_leucophaeus", "Papio_anubis", "Theropithecus_gelada"];
+  cCercopithecidae = calibration(taxa=Cercopithecidae, upper=25.235, lower=12.47);
+  Cercopithecinae = ["Chlorocebus_sabaeus", "Macaca_nemestrina", "Macaca_fascicularis", "Macaca_mulatta", "Cercocebus_atys", "Mandrillus_leucophaeus", "Papio_anubis", "Theropithecus_gelada"];
+  cCercopithecinae = calibration(taxa=Cercopithecinae, upper=15.0, lower=6.5);
+  Papionini = ["Macaca_nemestrina", "Macaca_fascicularis", "Macaca_mulatta", "Cercocebus_atys", "Mandrillus_leucophaeus", "Papio_anubis", "Theropithecus_gelada"];
+  cPapionini = calibration(taxa=Papionini, upper=12.51, lower=5.33);
+  Hominoidea = ["Nomascus_leucogenys", "Pongo_abelii", "Gorilla_gorilla", "Homo_sapiens", "Pan_paniscus", "Pan_troglodytes"];
+  cHominoidea = calibration(taxa=Hominoidea, upper=25.235, lower=13.4);
+  Hominidae = ["Pongo_abelii", "Gorilla_gorilla", "Homo_sapiens", "Pan_paniscus", "Pan_troglodytes"];
+  cHominidae = calibration(taxa=Hominidae, upper=25.235, lower=12.3);
+  Homo_Pan = ["Homo_sapiens", "Pan_paniscus", "Pan_troglodytes"];
+  cHomo_Pan = calibration(taxa=Homo_Pan, upper=15.0, lower=4.631);
+  Callitrichidae_Cebidae = ["Cebus_capucinus_imitator", "Saimiri_boliviensis", "Aotus_nancymaae", "Callithrix_jacchus"];
+  cCallitrichidae_Cebidae = calibration(taxa=Callitrichidae_Cebidae, upper=34.5, lower=13.183);
+  calibrations ~ ConditionedMRCAPrior(calibrations=[cEuarchontoglires, cStrepsirrhini, cCercopithecidae, cCercopithecinae, cPapionini, cHominoidea, cHominidae, cHomo_Pan, cCallitrichidae_Cebidae]);
+  diversificationRate ~ LogNormal(meanlog=0.0, sdlog=1.25);
+  turnover ~ Beta(alpha=1.0, beta=1.0);
+  tree ~ CalibratedCPP(calibrations=calibrations, diversification=diversificationRate, n=n, rho=0.05, turnover=turnover);
+
+  sigma ~ LogNormal(meanlog=-0.693, sdlog=0.5);
+  branchRates ~ UCLN_Mean1(tree=tree, uclnSigma=sigma);
+  mRate ~ LogNormal(meanlog=-9, sdlog=5);
+  codon ~ PhyloCTMC(L=L, Q=hky(kappa=kappa, freq=π, meanRate=r), branchRates=branchRates, mu=mRate, tree=tree, siteRates=siteRates);
+}
+
