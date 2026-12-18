@@ -100,7 +100,7 @@ python3 3-plot.py             # summaries and figures
    prints the 50% and 95% coverage and the smallest ESS, and draws `<scenario>_well_calibrated.pdf` here:
    coverage against credibility level, the rank ECDF with its 95% simultaneous band, and median against truth, for
    λ, *k*, θ and the mean lifetime. They are SI Fig. S7; `../../../reproduce.sh figures`
-   copies them to `figures/` under that number. Then repack the release zips with
+   copies them to `figures/` under that number. Then repack the zips with
    `python3 ../../outputs_archive.py pack`, so that they include the chains.
 
 Python needs `numpy`, `scipy`, `pandas` and `matplotlib` (`../../requirements.txt`).

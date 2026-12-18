@@ -19,17 +19,16 @@ from source (commit `93ca540ad875d778d6e20b495957fcc8b3ead116`). Its code is the
 | `Dockerfile`, `docker/` | the computing environment (see below) |
 | `calibrations/` | the calibrations of every analysis as Newick constraint trees that BEAUti imports ([README](calibrations/README.md)) |
 | `scripts/` | analysis and plotting scripts, BEAST XMLs (`cats/xmls/`, `primates/xmls/`) and LPhy models, with a figure-by-figure guide ([README](scripts/README.md)) |
-| `outputs/` | MCMC outputs: felid chains, primate chains, validation runs. The `.log` and `.trees` files are in the release's `.zip` files (below); `outputs/SHA256SUMS` lists them all |
+| `outputs/` | MCMC outputs: felid chains, primate chains, validation runs. The `.log` and `.trees` files are in the `.zip` files on Zenodo (below); `outputs/SHA256SUMS` lists them all |
 | `release-assets/` | where the `.zip` files go (not in git) |
 
 The sequence data are in the BEAST XMLs; they were first published by Barnett et al. (2020,
 felids) and Vanderpool et al. (2020, primates).
 
-## MCMC outputs: the release's .zip files
+## MCMC outputs: the .zip files on Zenodo
 
-The `.log` and `.trees` files (1.1 GB) are not in git. They are attached to the release of this
-repository as `.zip` files, and archived with it on Zenodo
-(<https://doi.org/10.5281/zenodo.25383448>). Each unpacks into `outputs/`:
+The `.log` and `.trees` files (1.1 GB) are not in git. They are in the Zenodo record of this
+repository, <https://doi.org/10.5281/zenodo.25383448>, as `.zip` files. Each unpacks into `outputs/`:
 
 | File | Size | Contents |
 |---|---|---|
@@ -46,7 +45,7 @@ Download them into `release-assets/` and run
 
 which unpacks them and checks every file against `outputs/SHA256SUMS` (the zips themselves are
 listed in `outputs/ASSETS.sha256`). `DOWNLOAD=1 ./reproduce.sh unpack` downloads missing zips
-from the GitHub release first. The zips are deterministic: `python3 scripts/outputs_archive.py
+from Zenodo first. The zips are deterministic: `python3 scripts/outputs_archive.py
 pack` rebuilds the same bytes from the same files.
 
 ## The container

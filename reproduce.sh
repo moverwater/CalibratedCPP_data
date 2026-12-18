@@ -10,9 +10,9 @@
 # the READMEs under scripts/, so a rerun replaces the archived files: run it in a copy of the
 # repository, or in a git clone and compare with `git status` / `git diff`.
 #
-#   unpack        unpack the MCMC outputs (.log, .trees) from the release's .zip files in
+#   unpack        unpack the MCMC outputs (.log, .trees) from the .zip files on Zenodo, in
 #                 release-assets/ and check them against outputs/SHA256SUMS; DOWNLOAD=1 fetches
-#                 missing zips from the GitHub release first. Needed before everything below.
+#                 missing zips from Zenodo first. Needed before everything below.
 #   calibrations  write the calibrations of every analysis as Newick constraint trees for BEAUti
 #                 (calibrations/) from the XMLs, and read them back with CalibrationForestParser
 #   figures       every analysis figure of the paper and SI from the archived data, into
@@ -92,7 +92,7 @@ FIGURES=(
 )
 
 unpack() {
-    log "Unpacking the MCMC outputs from the release's zips"
+    log "Unpacking the MCMC outputs from the zips"
     "$PY" "$S/outputs_archive.py" unpack ${DOWNLOAD:+--download}
 }
 

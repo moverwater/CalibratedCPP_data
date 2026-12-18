@@ -1,4 +1,4 @@
-# MCMC and simulation output: kept in the release's .zip files (release-assets/, made by
+# MCMC and simulation output: kept in .zip files on Zenodo (release-assets/, made by
 # scripts/outputs_archive.py pack), with their checksums in outputs/SHA256SUMS. Unpack them with
 # ./reproduce.sh unpack.
 *.log

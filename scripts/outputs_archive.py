@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Pack the MCMC and simulation outputs (.log and .trees files) into .zip files for the release,
+"""Pack the MCMC and simulation outputs (.log and .trees files) into .zip files for Zenodo,
 and unpack them again.
 
-The .log and .trees files are not kept in git: they are attached to the GitHub release as .zip
-files (and uploaded to the Zenodo record). The repository keeps their checksums:
+The .log and .trees files are not kept in git: they are in the Zenodo record of this repository as
+.zip files. The repository keeps their checksums:
 
   outputs/SHA256SUMS         every .log and .trees file, as unpacked
   outputs/ASSETS.sha256      every .zip file (the zips are deterministic: same files, same zip)
 
     python3 scripts/outputs_archive.py pack              # outputs -> release-assets/*.zip + checksums
     python3 scripts/outputs_archive.py unpack            # release-assets/*.zip -> outputs (checked)
-    python3 scripts/outputs_archive.py unpack --download # fetch the zips from the release first
+    python3 scripts/outputs_archive.py unpack --download # fetch the zips from Zenodo first
     python3 scripts/outputs_archive.py verify            # check the unpacked files
 
 Zips are looked for in release-assets/ and at the top of the repository (where a download from
-Zenodo or GitHub may have put them). --download fetches missing ones from DATA_RELEASE_URL, by
-default the GitHub release of this version (see RELEASE_URL below).
+Zenodo may have put them). --download fetches missing ones from ZIPS_URL, by default the Zenodo
+record of this version (see below).
 """
 
 import argparse
@@ -31,9 +31,10 @@ ASSETS = REPO / "release-assets"
 SUMS = REPO / "outputs" / "SHA256SUMS"
 ASSET_SUMS = REPO / "outputs" / "ASSETS.sha256"
 
-# Where the release's zips can be downloaded: the GitHub release of this repository's version.
-# Set when the release is made; DATA_RELEASE_URL overrides it.
-RELEASE_URL = "https://github.com/moverwater/CalibratedCPP_data/releases/download/v1.0.0"
+# Where the zips can be downloaded: the Zenodo record of this version of the repository
+# (https://doi.org/10.5281/zenodo.25383448). A new version of the record has a new number: change it
+# here too. The environment variable ZIPS_URL overrides it.
+ZIPS_URL = "https://zenodo.org/records/25383448/files"
 
 # zip name -> folders whose .log and .trees files it holds (relative to the repository)
 SUFFIXES = (".log", ".trees")
@@ -99,7 +100,7 @@ def pack(args):
         zip_sums[name] = sha256(target)
         print(f"  {name}: {len(files)} files, {size / 2**20:.0f} MB")
         if size > 2 * 2**30:
-            sys.exit(f"{name} is over GitHub's 2 GB limit for a release asset: split its group")
+            sys.exit(f"{name} is over 2 GB: split its group")
     write_sums(SUMS, file_sums)
     write_sums(ASSET_SUMS, zip_sums)
     print(f"Wrote {len(zip_sums)} zips to {ASSETS.relative_to(REPO)}/, "
@@ -117,17 +118,21 @@ def unpack(args):
     zip_sums = read_sums(ASSET_SUMS)
     if not zip_sums:
         sys.exit(f"{ASSET_SUMS.relative_to(REPO)} is missing: nothing to unpack")
-    base = os.environ.get("DATA_RELEASE_URL", RELEASE_URL).rstrip("/")
+    base = os.environ.get("ZIPS_URL", ZIPS_URL).rstrip("/")
     bad = 0
     for name, digest in sorted(zip_sums.items()):
         z = find_zip(name)
         if z is None and args.download:
             ASSETS.mkdir(exist_ok=True)
             print(f"  downloading {base}/{name}")
-            urllib.request.urlretrieve(f"{base}/{name}", ASSETS / name)
-            z = ASSETS / name
+            part = ASSETS / (name + ".part")   # renamed once complete, so an interrupted download is not used
+            try:
+                urllib.request.urlretrieve(f"{base}/{name}", part)
+                z = part.rename(ASSETS / name)
+            except OSError as e:
+                print(f"  download failed: {e}")
         if z is None:
-            print(f"  MISSING {name}: put it in release-assets/ (from the release or Zenodo) or use --download")
+            print(f"  MISSING {name}: put it in release-assets/ (from Zenodo) or use --download")
             bad += 1
             continue
         if sha256(z) != digest:
@@ -162,7 +167,7 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("pack")
     u = sub.add_parser("unpack")
-    u.add_argument("--download", action="store_true", help="download missing zips from the release")
+    u.add_argument("--download", action="store_true", help="download missing zips from Zenodo")
     sub.add_parser("verify")
     args = ap.parse_args()
     {"pack": pack, "unpack": unpack, "verify": verify}[args.cmd](args)
