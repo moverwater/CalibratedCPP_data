@@ -14,6 +14,12 @@ release-assets/
 *.run.txt
 slurm-*.out
 
+# Copies of files kept elsewhere: each felid chain's XML (scripts/cats/xmls/), the LPhy models SLPhy
+# saves with its simulations (lphyScripts/ of the study), and the felid figures (./reproduce.sh figures)
+outputs/felids/reruns/*.xml
+outputs/felids/reruns_figures/
+outputs/validation/ade_gamma_well_calibrated_study/*/sim/*.lphy
+
 # BEAST console output written by ./reproduce.sh next to each chain
 *.beast.out
 outputs/validation/ade_gamma_well_calibrated_study/*/logs/*.out
